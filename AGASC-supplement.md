@@ -1,5 +1,63 @@
 # AGASC supplement
 
+## Adding a bad star and promotion process
+
+Assume that a star `ID` has been found to be unacceptable through a manual process.
+For example star 839258056 from obsid 22728.
+
+### Update file
+
+*Work in a standalone Ska3 environment, i.e. NOT on HEAD network or with SKA data distinct from
+flight SKA data.*
+
+```
+cp -p $SKA/data/agasc/agasc_supplement.h5{,-bak}
+mica_update_agasc_supplement --bad-star-id=<ID> [--dry-run] [--bad-star-source=..]
+```
+This auto-generates a `source` ID that will be entered into this wiki to identify the
+source provenance of why it was found to be bad.  One can also specify this in advance
+using the `--bad-star-source` option.
+
+### Test
+
+Get into IPython, then:
+```
+from astropy.table import Table
+import os
+t = Table.read(os.path.join(os.environ['SKA'], 'data', 'agasc', 'agasc_supplement.h5'), path='bad')
+t[-5:]
+```
+Confirm the new bad star is there.
+
+For the Obsid where the star was originally selected, re-run proseco star selection and
+confirm that the star is not there.
+```
+%matplotlib
+from proseco import get_aca_catalog
+aca = get_aca_catalog(obsid)
+aca.plot()
+aca
+```
+
+### Review
+
+Send email with a description (transcript) of update process and testing to
+`aca` for review with cc: to `ssawg`.  An ACA team member that did not make
+the update will review and (hopefully) approve with a reply-all.
+
+### Installation
+
+Once approved, copy the new file to `/home/aca/agasc_pending/agasc_supplement.h5`.
+Then make an `at` job to run on Sunday at 2pm.
+```
+aca-c3po-v% at 2pm Sun
+at> cp /home/aca/agasc_pending/agasc_supplement.h5 /proj/sot/ska/data/agasc/
+at> rm /home/aca/agasc_pending/agasc_supplement.h5
+at> <ctrl-d>
+```
+At the time of making the `at` job, update the numbered list below to
+add the new bad star.
+
 ## Index of source identifiers in `bad` table in `agasc_supplement.h5`
 
 The number in the list below is the `source` identifier value in the table
