@@ -12,7 +12,7 @@ flight SKA data.*
 
 ```
 cp -p $SKA/data/agasc/agasc_supplement.h5{,-bak}
-mica_update_agasc_supplement --bad-star-id=<ID> [--dry-run] [--bad-star-source=..]
+$CONDA_PREFIX/share/mica/update_agasc_supplement.py --bad-star-id=<ID> [--dry-run] [--bad-star-source=..]
 ```
 This auto-generates a `source` ID that will be entered into this wiki to identify the
 source provenance of why it was found to be bad.  One can also specify this in advance
