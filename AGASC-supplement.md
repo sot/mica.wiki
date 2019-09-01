@@ -11,8 +11,8 @@ For example star 839258056 from obsid 22728.
 flight SKA data.*
 
 ```
-cp -p $SKA/data/agasc/agasc_supplement.h5{,-bak}
-$CONDA_PREFIX/share/mica/update_agasc_supplement.py --bad-star-id=<ID> [--dry-run] [--bad-star-source=..]
+$CONDA_PREFIX/share/mica/update_agasc_supplement.py --bad-star-id=<ID> \
+  --data-dir $SKA/data/agasc [--dry-run] [--bad-star-source=..]
 ```
 This auto-generates a `source` ID that will be entered into this wiki to identify the
 source provenance of why it was found to be bad.  One can also specify this in advance
