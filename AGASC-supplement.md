@@ -1,9 +1,15 @@
 # AGASC supplement
 
-## Adding a bad star and promotion process
+## Manually adding a bad star and promotion process
 
 Assume that a star `ID` has been found to be unacceptable through a manual process.
 For example star 839258056 from obsid 22728.
+
+### Get concurrence that the star is bad
+
+Send email to `ssawg@cfa` that we are recommending that a star be added to the bad star
+list and removed from consideration for star selection.  Get concurrence from PCAD SSE.
+(It is assumed ACA already agrees).
 
 ### Update file
 
