@@ -65,8 +65,11 @@ scp $SKA/data/agasc/agasc_supplement.h5 aca@kadi.cfa.harvard.edu:agasc_pending/
 Then make an `at` job to run on Sunday at 2pm.
 ```
 aca-c3po-v% at 2pm Sun
+ls -l /home/aca/agasc_pending/agasc_supplement.h5 /proj/sot/ska/data/agasc/agasc_supplement.h5
 cp /home/aca/agasc_pending/agasc_supplement.h5 /proj/sot/ska/data/agasc/
 rm /home/aca/agasc_pending/agasc_supplement.h5
+ls -l /proj/sot/ska/data/agasc/agasc_supplement.h5
+echo "Updated agasc_supplement.h5 has been installed"
 <ctrl-d>
 ```
 At the time of making the `at` job, update the numbered list below to
