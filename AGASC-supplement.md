@@ -39,10 +39,14 @@ For the Obsid where the star was originally selected, re-run proseco star select
 confirm that the star is not there.
 ```
 %matplotlib
-from proseco import get_aca_catalog
+from proseco import get_aca_catalog, characteristics
+bad_id = <bad_star_id>
+obsid = <obsid with bad star>
 aca = get_aca_catalog(obsid)
 aca.plot()
 aca
+assert bad_id in characteristics.bad_star_set
+assert bad_id not in aca['id']
 ```
 
 ### Review
@@ -53,7 +57,11 @@ the update will review and (hopefully) approve with a reply-all.
 
 ### Installation
 
-Once approved, copy the new file to `/home/aca/agasc_pending/agasc_supplement.h5`.
+Once approved, copy the new file to `/home/aca/agasc_pending/agasc_supplement.h5`:
+```
+scp $SKA/data/agasc/agasc_supplement.h5 aca@kadi.cfa.harvard.edu:agasc_pending/
+```
+
 Then make an `at` job to run on Sunday at 2pm.
 ```
 aca-c3po-v% at 2pm Sun
