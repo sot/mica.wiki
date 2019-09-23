@@ -5,6 +5,13 @@
 Assume that a star `ID` has been found to be unacceptable through a manual process.
 For example star 839258056 from obsid 22728.
 
+### Guidelines for declaring a star as bad
+
+These guidelines are not set in stone but make sense and have historical precedence:
+
+- Star observed as a guide star more than 2 times and the median fraction not tracking is greater than or equal to 50%.
+- Star observed as acq star more than 5 times and has failed at least 80% of the time.
+
 ### Get concurrence that the star is bad
 
 Send email to `ssawg@cfa` that we are recommending that a star be added to the bad star
