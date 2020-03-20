@@ -92,3 +92,5 @@ The number in the list below is the `source` identifier value in the table
 3. Bad star 839258056: tracked poorly / not at all in 22728.  See [StarWorkingGroupMeeting2019x08x28](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/StarWorkingGroupMeeting2019x08x28).
 4. Bad star 1200885016: average observed mag 10.7 from 60+ observations (e.g. 22687).
 5. Bad star 613557312: This has failed 3/3 for acq, 2/2 for guide due to mag=5.5 (obsid 47858).
+6. Bad star 798234344: Too bright in 47391 and 58063
+7. Bad star 111028544: Not tracked at all in obsid 22500 not acquired in obsid 18609
